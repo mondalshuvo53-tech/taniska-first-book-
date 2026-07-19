@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phonics & Early Literacy | Taniska's World</title>
+    <style>
+        /* --- Core Variables --- */
+        :root {
+            --text-main: #2C3E50;
+            --bg-light: #F4F7F6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Quicksand', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #FF9A9E 0%, #FECFEF 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        /* --- Header & Navigation --- */
+        .back-btn {
+            display: inline-block;
+            background: #ffffff;
+            color: #FF6B6B;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+            border-color: #FF6B6B;
+        }
+
+        .header-title {
+            margin-bottom: 40px;
+        }
+
+        .header-title h1 {
+            font-size: 3.5rem;
+            color: #fff;
+            text-shadow: 3px 5px 0px rgba(0,0,0,0.15);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        .header-title p {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #2C3E50;
+            margin-top: 10px;
+            background: rgba(255,255,255,0.5);
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+        }
+
+        /* --- 200 Cards Grid System --- */
+        .phonics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-bottom: 50px;
+        }
+
+        .word-card {
+            background: white;
+            height: 130px;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-bottom: 8px solid;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .word-card:hover {
+            transform: translateY(-10px) scale(1.08);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            z-index: 10;
+        }
+
+        .word-card h2 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            z-index: 2;
+        }
+
+        .word-card span {
+            font-size: 0.9rem;
+            font-weight: 700;
+            opacity: 0.6;
+            margin-top: 5px;
+            text-transform: uppercase;
+            z-index: 2;
+        }
+
+        /* Speaker icon indicator */
+        .word-card::before {
+            content: '🔊';
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            font-size: 1rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .word-card:hover::before {
+            opacity: 0.5;
+        }
+
+        /* 8 Vibrant Colors for the cards */
+        .color-0 { color: #FF6B6B; border-bottom-color: #FF6B6B; }
+        .color-1 { color: #4ECDC4; border-bottom-color: #4ECDC4; }
+        .color-2 { color: #9D4EDD; border-bottom-color: #9D4EDD; }
+        .color-3 { color: #F9A03F; border-bottom-color: #F9A03F; }
+        .color-4 { color: #06D6A0; border-bottom-color: #06D6A0; }
+        .color-5 { color: #118AB2; border-bottom-color: #118AB2; }
+        .color-6 { color: #EF476F; border-bottom-color: #EF476F; }
+        .color-7 { color: #E5989B; border-bottom-color: #E5989B; }
+
+    </style>
+</head>
+<body>
+
+    <!-- Back to Main Portfolio Button -->
+    <a href="index.html" class="back-btn">⬅ Back to Learning World</a>
+
+    <div class="header-title">
+        <h1>🔤 Phonics & Reading</h1>
+        <p>200 Words for UKG! Click any card to hear it spoken loud! 🔊</p>
+    </div>
+
+    <!-- The container where JavaScript will magically build all 200 cards -->
+    <div class="phonics-grid" id="grid-container"></div>
+
+    <script>
+        // --- THE MASTER LIST OF 200 WORDS ---
+        // Grouped by phonetics (Alphabet, Short Vowels, Sight Words, Blends)
+        const phonicsWords = [
+            // Alphabet Sounds (26)
+            "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", 
+            "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z",
+            
+            // Short 'a' CVC Words (25)
+            "cat", "bat", "mat", "fat", "sat", "hat", "rat", "pat", "map", "tap", 
+            "cap", "gap", "nap", "lap", "sap", "can", "fan", "man", "pan", "ran", 
+            "van", "jam", "yam", "dam", "ram",
+            
+            // Short 'e' CVC Words (20)
+            "bed", "red", "fed", "led", "web", "pen", "ten", "hen", "men", "net", 
+            "pet", "wet", "jet", "set", "vet", "leg", "peg", "beg", "keg", "yes",
+            
+            // Short 'i' CVC Words (25)
+            "pig", "wig", "dig", "fig", "big", "zip", "lip", "sip", "dip", "tip", 
+            "rip", "pin", "win", "bin", "fin", "tin", "sit", "hit", "fit", "bit", 
+            "kit", "pit", "lid", "hid", "kid",
+            
+            // Short 'o' CVC Words (24)
+            "dog", "log", "jog", "frog", "hop", "pop", "mop", "top", "cop", "pot", 
+            "hot", "dot", "cot", "lot", "not", "box", "fox", "pox", "cob", "sob", 
+            "rob", "job", "mob", "nod",
+            
+            // Short 'u' CVC Words (24)
+            "sun", "run", "fun", "bun", "bug", "rug", "hug", "mug", "jug", "tug", 
+            "cup", "pup", "cut", "nut", "hut", "but", "tub", "rub", "cub", "sub", 
+            "mud", "bud", "bus", "gum",
+            
+            // Kindergarten Sight Words (High Frequency) (35)
+            "the", "to", "and", "a", "I", "you", "it", "in", "said", "for", 
+            "up", "look", "is", "go", "we", "little", "down", "can", "see", "not", 
+            "one", "my", "me", "big", "come", "blue", "red", "where", "jump", "away", 
+            "here", "help", "make", "yellow", "two",
+            
+            // Digraphs & Beginning Blends (21)
+            "ship", "shop", "chat", "chin", "thin", "that", "whiz", "whip", "crab", "drop", 
+            "grab", "plug", "slug", "star", "stop", "tree", "truck", "flag", "clam", "drum", "spin"
+        ];
+
+        // Grab the container from the HTML
+        const container = document.getElementById('grid-container');
+
+        // Loop through all 200 words and build a card for each one
+        phonicsWords.forEach((word, index) => {
+            
+            // Create the card element
+            const card = document.createElement('div');
+            
+            // Add the base class and a rotating color class (0 through 7)
+            const colorClass = `color-${index % 8}`;
+            card.className = `word-card ${colorClass}`;
+            
+            // Add the text inside the card
+            // If it's a single letter, label it "Alphabet". Otherwise, label it "Word"
+            const label = word.length === 1 ? "Sound" : "Word";
+            card.innerHTML = `
+                <h2>${word}</h2>
+                <span>${label}</span>
+            `;
+
+            // --- MAGIC FEATURE: Text-to-Speech ---
+            // When Taniska clicks the card, the browser will read the word out loud!
+            card.addEventListener('click', () => {
+                // Add a quick visual bounce effect when clicked
+                card.style.transform = "scale(0.9)";
+                setTimeout(() => { card.style.transform = ""; }, 150);
+
+                // Speak the word
+                if ('speechSynthesis' in window) {
+                    // Cancel any currently speaking word so they don't overlap
+                    window.speechSynthesis.cancel(); 
+                    
+                    const speech = new SpeechSynthesisUtterance(word);
+                    // Adjust voice settings (slower rate for kids learning)
+                    speech.rate = 0.8; 
+                    speech.pitch = 1.2; 
+                    window.speechSynthesis.speak(speech);
+                }
+            });
+
+            // Put the newly built card into the grid
+            container.appendChild(card);
+        });
+    </script>
+</body>
+</html>
